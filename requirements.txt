@@ -1,0 +1,15 @@
+# Environment used for the results in this release.
+#
+#   python -m venv .venv
+#   .venv\Scripts\python.exe -m pip install -r requirements.txt
+#
+# torch: the +cu130 build is the CUDA 13.0 wheel, which needs the extra index below.
+# Drop the index line and the +cu130 suffix to get the default wheel (CPU on Windows),
+# which is enough for every script that is not training: they all fall back to the CPU
+# when torch.cuda.is_available() is false. Training works on the CPU too, but 300k
+# steps of a 350k-parameter model takes hours instead of minutes.
+--extra-index-url https://download.pytorch.org/whl/cu130
+
+torch==2.14.0+cu130
+numpy==2.5.3
+matplotlib==3.11.2
